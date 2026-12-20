@@ -1,0 +1,19 @@
+# Hishab Khata - Apache / XAMPP / cPanel Configuration
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^api/(.+)$ api/index.php?__route=$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<FilesMatch "\.(sql|txt|md)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
